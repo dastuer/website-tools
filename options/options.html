@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>网站工具箱 - 设置</title>
+  <style>
+    :root {
+      --bg: #1a1a2e;
+      --bg2: #16213e;
+      --accent: #e94560;
+      --text: #eaeaea;
+      --text2: #a0a0b0;
+      --border: rgba(255,255,255,0.08);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 40px 20px;
+    }
+    .container {
+      max-width: 640px;
+      margin: 0 auto;
+    }
+    h1 {
+      font-size: 24px;
+      margin-bottom: 8px;
+    }
+    .subtitle {
+      color: var(--text2);
+      font-size: 14px;
+      margin-bottom: 32px;
+    }
+    .section {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    .section h2 {
+      font-size: 15px;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 0;
+    }
+    .setting-row:not(:last-child) {
+      border-bottom: 1px solid var(--border);
+    }
+    .setting-label {
+      font-size: 14px;
+    }
+    .setting-hint {
+      font-size: 12px;
+      color: var(--text2);
+      margin-top: 2px;
+    }
+    select, input[type="text"], input[type="number"] {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text);
+      padding: 6px 10px;
+      font-size: 13px;
+      outline: none;
+      min-width: 140px;
+    }
+    select:focus, input:focus {
+      border-color: var(--accent);
+    }
+    .btn-save {
+      background: var(--accent);
+      color: white;
+      border: none;
+      padding: 10px 28px;
+      border-radius: 8px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: background 0.2s;
+      margin-top: 8px;
+    }
+    .btn-save:hover { background: #ff6b81; }
+    .btn-reset {
+      background: transparent;
+      color: var(--text2);
+      border: 1px solid var(--border);
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-size: 14px;
+      cursor: pointer;
+      margin-left: 10px;
+    }
+    .btn-reset:hover { color: var(--text); border-color: var(--text2); }
+    .actions { text-align: right; margin-top: 16px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>网站工具箱设置</h1>
+    <p class="subtitle">配置工具箱的全局行为和偏好</p>
+
+    <div class="section">
+      <h2>外观</h2>
+      <div class="setting-row">
+        <div>
+          <div class="setting-label">主题</div>
+          <div class="setting-hint">设置弹窗和工具的显示主题</div>
+        </div>
+        <select id="theme">
+          <option value="dark">深色</option>
+          <option value="light">浅色</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>工具行为</h2>
+      <div class="setting-row">
+        <div>
+          <div class="setting-label">Toast 提示时长（毫秒）</div>
+          <div class="setting-hint">工具操作后的提示信息显示时长</div>
+        </div>
+        <input type="number" id="toastDuration" value="2500" min="500" max="10000" step="100">
+      </div>
+      <div class="setting-row">
+        <div>
+          <div class="setting-label">默认脚本模板</div>
+          <div class="setting-hint">自定义脚本工具的默认代码</div>
+        </div>
+        <input type="text" id="defaultScript" placeholder="留空则不使用模板" style="min-width:200px;">
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>网站规则</h2>
+      <div class="setting-row">
+        <div>
+          <div class="setting-label">排除网站</div>
+          <div class="setting-hint">在这些网站上禁用工具箱（每行一个域名）</div>
+        </div>
+      </div>
+      <textarea id="excludedSites" rows="4" style="width:100%; background:var(--bg); border:1px solid var(--border); border-radius:6px; color:var(--text); padding:8px; font-size:13px; resize:vertical; outline:none;" placeholder="example.com&#10;bank.example.com"></textarea>
+    </div>
+
+    <div class="actions">
+      <button class="btn-save" id="saveBtn">保存设置</button>
+      <button class="btn-reset" id="resetBtn">恢复默认</button>
+    </div>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>

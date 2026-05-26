@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <header class="popup-header">
+      <h1>网站工具箱</h1>
+      <span class="version">v1.0.0</span>
+    </header>
+
+    <div class="search-bar">
+      <input type="text" id="searchInput" placeholder="搜索工具..." autocomplete="off">
+    </div>
+
+    <nav class="category-tabs">
+      <button class="tab active" data-category="all">全部</button>
+      <button class="tab" data-category="page">页面</button>
+      <button class="tab" data-category="dev">开发</button>
+      <button class="tab" data-category="media">媒体</button>
+      <button class="tab" data-category="custom">自定义</button>
+    </nav>
+
+    <div class="tools-grid" id="toolsGrid">
+      <!-- Tools will be dynamically injected -->
+    </div>
+
+    <footer class="popup-footer">
+      <a href="#" id="openOptions">设置</a>
+      <a href="#" id="openHelp">帮助</a>
+    </footer>
+  </div>
+
+  <script src="../utils/storage.js"></script>
+  <script src="tools-registry.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
