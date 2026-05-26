@@ -380,6 +380,17 @@
       showToast(count > 0 ? `已移除 ${count} 个弹窗遮罩，滚动已恢复` : "未发现 .fc-message-root 元素，已设置 overflow:auto");
     },
 
+    blockAds() {
+      const selectors = [".ap_container", ".adsbygoogle"];
+      let total = 0;
+      selectors.forEach((sel) => {
+        const els = document.querySelectorAll(sel);
+        total += els.length;
+        els.forEach((el) => el.remove());
+      });
+      showToast(total > 0 ? `已移除 ${total} 个广告元素` : "未发现广告元素");
+    },
+
     textExtractor() {
       const content = document.body.innerText;
       navigator.clipboard
@@ -415,34 +426,55 @@
 
   // 站点专用工具自动执行
   const SITE_AUTO_TOOLS = {
-    "kjgx668.blogspot.com": "removeFcMessage",
+    "kjgx668.blogspot.com": ["removeFcMessage", "blockAds"],
+  };
+
+  const AUTO_REMOVE_SELECTORS = {
+    removeFcMessage: {
+      selectors: [".fc-message-root"],
+      onRemove: () => { document.body.style.overflow = "auto"; },
+    },
+    blockAds: {
+      selectors: [".ap_container", ".adsbygoogle"],
+      onRemove: null,
+    },
   };
 
   const currentHost = location.hostname;
-  for (const [host, action] of Object.entries(SITE_AUTO_TOOLS)) {
-    if (currentHost.includes(host) && tools[action]) {
-      tools[action]();
+  for (const [host, actions] of Object.entries(SITE_AUTO_TOOLS)) {
+    if (!currentHost.includes(host)) continue;
 
-      // 监听动态注入的元素，自动移除后续出现的 .fc-message-root
-      if (action === "removeFcMessage") {
-        const observer = new MutationObserver((mutations) => {
-          for (const mutation of mutations) {
-            for (const node of mutation.addedNodes) {
-              if (node.nodeType === 1) {
-                if (node.classList?.contains("fc-message-root")) {
-                  node.remove();
-                  document.body.style.overflow = "auto";
-                }
-                node.querySelectorAll?.(".fc-message-root").forEach((el) => {
-                  el.remove();
-                  document.body.style.overflow = "auto";
-                });
+    const actionList = Array.isArray(actions) ? actions : [actions];
+    actionList.forEach((action) => {
+      if (tools[action]) tools[action]();
+    });
+
+    // 统一 MutationObserver：监听所有需要自动移除的选择器
+    const allSelectors = actionList
+      .flatMap((a) => AUTO_REMOVE_SELECTORS[a]?.selectors || []);
+    if (allSelectors.length > 0) {
+      const observer = new MutationObserver((mutations) => {
+        for (const mutation of mutations) {
+          for (const node of mutation.addedNodes) {
+            if (node.nodeType !== 1) continue;
+            for (const sel of allSelectors) {
+              if (node.matches?.(sel)) {
+                node.remove();
+                AUTO_REMOVE_SELECTORS[
+                  actionList.find((a) => AUTO_REMOVE_SELECTORS[a]?.selectors.includes(sel))
+                ]?.onRemove?.();
               }
+              node.querySelectorAll?.(sel).forEach((el) => {
+                el.remove();
+                AUTO_REMOVE_SELECTORS[
+                  actionList.find((a) => AUTO_REMOVE_SELECTORS[a]?.selectors.includes(sel))
+                ]?.onRemove?.();
+              });
             }
           }
-        });
-        observer.observe(document.documentElement, { childList: true, subtree: true });
-      }
+        }
+      });
+      observer.observe(document.documentElement, { childList: true, subtree: true });
     }
   }
 })();

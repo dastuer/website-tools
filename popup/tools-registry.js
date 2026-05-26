@@ -124,4 +124,13 @@ const TOOLS_REGISTRY = [
     action: "removeFcMessage",
     siteMatch: "kjgx668.blogspot.com",
   },
+  {
+    id: "block-ads",
+    name: "屏蔽广告",
+    description: "移除 .ap_container 和 .adsbygoogle 广告元素",
+    icon: "🚫",
+    category: "page",
+    action: "blockAds",
+    siteMatch: "kjgx668.blogspot.com",
+  },
 ];
